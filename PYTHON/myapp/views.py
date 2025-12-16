@@ -7,4 +7,8 @@ def index(request):
     return HttpResponse("Hello, world. You're at the myapp index.")
 
 def profile(request):
-    return render(request, 'myapp/profile.html')
+# This view automatically looks for myapp/profile.html
+    return render(request, 'myapp/profile.html', {
+        'student_name': 'Mallika Kliangkhlao',
+        'student_major': 'Computer Engineering Student',
+    })

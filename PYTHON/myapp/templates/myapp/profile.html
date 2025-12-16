@@ -1,13 +1,35 @@
-{% load static %}
-
 <!DOCTYPE html>
-<html>
-<head>
-    <title>My Django Site</title>
-</head>
-<body>
-    <img src="{% static 'myapp/images/profile.jpg' %}", alt="profile picture">
-    <h1>Hello, Django!</h1>
-    <p>This is a rendered template.</p>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ student_name }} Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center h-screen">
+    {% load static %}
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-sm">
+      <div class="flex justify-center mb-4">
+        <img
+          src="{% static 'myapp/images/profile.jpg' %}"
+          alt="Profile Image"
+          class="w-32 h-32 rounded-full object-cover border-4 border-blue-500"
+        />
+      </div>
+      <div class="text-center">
+        <h1 class="text-2xl font-bold text-gray-800">{{ student_name }}</h1>
+        <p class="text-gray-600">{{ student_major }}</p>
+        <p class="mt-4 text-gray-700">
+          Hi there! I am passionate about web development and eager to learn
+          Django.
+        </p>
+        <a
+          href="mailto:jane@example.com"
+          class="mt-4 inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded"
+        >
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </body>
 </html>
